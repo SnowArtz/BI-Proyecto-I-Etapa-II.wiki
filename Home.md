@@ -8,7 +8,7 @@ Dentro del compromiso global de alcanzar un desarrollo sostenible, la Organizaci
 # Fases de Automatización y Despliegue del Modelo
 ## Proceso de automatización del proceso de preparación de datos
 
-El proceso de automatización se centra en la transformación y preparación de datos textuales para posterior análisis. Aquí se describe detalladamente el procedimiento:\\
+El proceso de automatización se centra en la transformación y preparación de datos textuales para posterior análisis. Aquí se describe detalladamente el procedimiento:
 
 
     
