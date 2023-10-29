@@ -57,8 +57,7 @@ El proceso de automatización se centra en la transformación y preparación de 
 
     La ventaja de usar un pipeline es que permite automatizar y estandarizar el flujo de trabajo, asegurando que los datos pasen por todas las etapas necesarias en el orden correcto.
 
-## Construcción del
-modelo
+## Construcción del modelo
 Para la construcción del modelo de clasificación de textos, se optó por utilizar la representación TFIDF (Term Frequency-Inverse Document Frequency) de los textos. TFIDF es una métrica que refleja la importancia de una palabra en un documento con respecto a una colección de documentos. Es ampliamente utilizada en la recuperación de información y clasificación de textos.
 
 Una vez que se representaron los textos con TFIDF, se seleccionó el algoritmo Ridge Classifier para la construcción del modelo. Esta elección se basó en su alto desempeño y eficiencia, evidenciado en tiempos de entrenamiento y predicción reducidos en comparación con otros algoritmos.
