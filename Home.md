@@ -8,7 +8,7 @@ Dentro del compromiso global de alcanzar un desarrollo sostenible, la Organizaci
 # Fases de Automatización y Despliegue del Modelo
 ## Proceso de automatización del proceso de preparación de datos
 
-El proceso de automatización se centra en la transformación y preparación de datos textuales para posterior análisis. Aquí se describe detalladamente el procedimiento:
+El proceso de automatización se centra en la transformación y preparación de datos textuales para posterior análisis. Aquí se describe detalladamente el procedimiento:\\
 
 
     
@@ -145,12 +145,7 @@ Más allá de la simple clasificación, entendemos la importancia de la mejora c
 En resumen, nuestra aplicación no solo busca optimizar un proceso, sino que se esfuerza por ser una herramienta dinámica y en constante evolución. Al proporcionar al UNFPA una solución que es tanto eficiente como adaptativa, esperamos potenciar su capacidad de actuar de manera efectiva y significativa en la promoción y seguimiento de los ODS.
 ## Contacto con grupo de estadística
 Al buscar colaboración con el grupo de estadística para el trabajo transdisciplinario, intentamos establecer contacto con Sofia Garcia Peña, quien es parte de dicho grupo. Su dirección de correo electrónico es s.garciap2@uniandes.edu.co. A continuación, presentamos capturas de los correos enviados en nuestros intentos de comunicarnos con ella; sin embargo, no recibimos respuesta por su parte.
-\begin{figure[H]
-    \centering
-    ![Image](evidencia.png)
-    *Correos enviados al grupo de estadística*
-    
-\end{figure
+![image](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-II/assets/78111224/cba338b7-a147-4152-8f54-9620767e45ae)
 A pesar de esto decidimos aplicar algunas mejoras al modelo que serán explicadas con profundidad en la sección de resultados.
 
 
@@ -172,44 +167,27 @@ Tras analizar los resultados obtenidos en la etapa anterior, se identificó que,
 
 
 
-\begin{figure[H]
-    \centering
-    ![Image](modelperformance.png)
-    *Comparación de todos los algoritmos*
-    
-\end{figure
+![image](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-II/assets/78111224/6bbf345d-2391-4daf-938c-ea9d0ac896d1)
+
 En la anterior gráfica, podemos observar una comparación detallada de diversos modelos que utlizamos en el proyecto utilizando dos representaciones de texto: TF-IDF y BOW (Bag of Words). El gráfico de dispersión nos muestra, en el eje horizontal, el F1 Score, que es una métrica de desempeño, y en el eje vertical, el tiempo de ejecución en segundos. Lo más resaltante de la gráfica es el desempeño del modelo Ridge Classifier con TF-IDF, representado por un punto naranja. Este modelo destaca no solo por su alto F1 Score, acercándose al extremo derecho del gráfico, sino también por su eficiencia en tiempo, siendo uno de los modelos que se ejecuta más rápidamente. Esta combinación lo posiciona como el modelo más equilibrado, ofreciendo alta precisión con una rapidez impresionante en comparación con los demás modelos presentados. Es por esto que para la aplicación web optamos por este modelo.
-\begin{figure[H]
-    \centering
-    ![Image](confusion_matrix_inicial.png)
-    *Matriz de confusión de Ridge Classifier con TF-IDF*
-    
-\end{figure
+
+![image](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-II/assets/78111224/997e839f-9396-4c51-86f7-63cc284f620d)
+
 Finalmente, tenemos la nueva matriz de confusión obtenida con el nuevo modelo utilizado.
 
 ## Resultado final de la aplicación
 La página de inicio destaca la colaboración con las Naciones Unidas, subrayando la relevancia de nuestro proyecto para la UNFPA. Se brinda una descripción sucinta del proyecto, enfatizando su capacidad para clasificar textos según tres Objetivos de Desarrollo Sostenible (ODS) específicos: "Agua limpia y saneamiento", "Energía asequible y no contaminante", y "Paz, justicia e instituciones sólidas". Cada ODS se presenta con un ícono distintivo, ofreciendo una vista visualmente agradable y directa de la aplicación, además de ofrecer el botón para direccionar a la vista de predicción directamente. A continuación, se puede observar como quedó esta vista de inicio.
-\begin{figure[H]
-    \centering
-    ![Image](inicio_pagina.png)
-    *Página de inicio*
-    
-\end{figure
+
+![image](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-II/assets/78111224/6712ab39-a29d-4864-b36a-65a3f26fe2c1)
 
 En la página 'Predecir', los usuarios tienen dos opciones interactivas para clasificar textos según los Objetivos de Desarrollo Sostenible (ODS). Primero, pueden introducir un texto individualmente en el espacio provisto. Al pulsar el botón 'Enviar', se resalta el ícono correspondiente al ODS relacionado con el contenido del texto. Alternativamente, los usuarios pueden cargar un archivo .csv que contenga múltiples textos. Tras procesarlos, la plataforma devuelve un archivo con cada texto junto a su clasificación ODS correspondiente, facilitando la categorización en masa. Esta interfaz, visualmente intuitiva y funcional, maximiza la eficiencia y la accesibilidad para los usuarios.
-\begin{figure[H]
-    \centering
-    ![Image](predecir_pagina.png)
-    *Página de predecir*
-    
-\end{figure
+
+![image](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-II/assets/78111224/ab00e0c2-744b-46f6-b2fc-da630944fd6b)
+
 Finalmente, en la sección de reentrenamiento del modelo, los usuarios tienen la oportunidad de subir un archivo con nuevos datos etiquetados. Esta funcionalidad permite que el modelo se adapte y mejore con la introducción de estos nuevos datos. Al hacerlo, se generará y mostrará una matriz de confusión actualizada, así como las métricas revisadas del modelo. Esta característica es especialmente valiosa para los usuarios de UNFPA, ya que les permite observar en tiempo real cómo el modelo se optimiza y refina con la incorporación de nuevos conjuntos de datos. Es esencial asegurarse de que los datos proporcionados estén en el formato correcto para garantizar una integración sin problemas y un reentrenamiento eficaz del modelo.
-\begin{figure[H]
-    \centering
-    ![Image](reentrenar_pagina.png)
-    *Página de reentrenamiento*
-    
-\end{figure
+
+![image](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-II/assets/78111224/f2f4d1b6-b511-40d8-996d-ca0661ba6049)
+
 
 
 
