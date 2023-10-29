@@ -237,122 +237,6 @@ Finalmente, en la sección de reentrenamiento del modelo, los usuarios tienen la
 
 
 
-
-
-
-
-
-
-% Referencias (esto es solo un ejemplo simple, podrías usar Bibtex o Biblatex para una mejor gestión)
-
-\section{Trabajo en equipo}
-\subsection{Roles y Responsabilidades}
-
-
-    
-1. **Líder de proyecto:** 
-    \begin{itemize}
-        
-1. **Responsable:** David Santiago Vargas Prada
-        
-1. **Funciones:** 
-        \begin{itemize}
-            
-1. Gestionar el proyecto en su totalidad.
-            
-1. Definir fechas de reuniones y pre-entregables del grupo.
-            
-1. Verificar asignaciones de tareas asegurando una distribución equitativa.
-            
-1. Encargado de subir la entrega del grupo.
-            
-1. Tomar decisiones finales en caso de falta de consenso.
-        \end{itemize}
-    \end{itemize}
-    
-    
-1. **Ingeniero de datos:** 
-    \begin{itemize}
-        
-1. **Responsable:** David Santiago Ortiz Almanza
-        
-1. **Funciones:** 
-        \begin{itemize}
-            
-1. Velar por la calidad del proceso de automatización en relación con la construcción del modelo analítico.
-        \end{itemize}
-    \end{itemize}
-    
-    
-1. **Ingeniero de software (Diseño de aplicación y resultados):** 
-    \begin{itemize}
-        
-1. **Responsable:** Juan Esteban Cuellar Argotty
-        
-1. **Funciones:** 
-        \begin{itemize}
-            
-1. Liderar el diseño de la aplicación.
-            
-1. Generar el video con los resultados obtenidos.
-        \end{itemize}
-    \end{itemize}
-    
-    
-1. **Ingeniero de software (Desarrollo de la aplicación final):** 
-    \begin{itemize}
-        
-1. **Responsable:** David Santiago Ortiz Almanza
-        
-1. **Funciones:** 
-        \begin{itemize}
-            
-1. Gestionar el proceso de construcción de la aplicación.
-        \end{itemize}
-    \end{itemize}
-
-
-\subsection{Reuniones Propuestas}
-
-
-    
-1. **Reunión de lanzamiento y planeación:** 
-    \begin{itemize}
-        
-1. **Objetivo:** Definir roles, establecer la forma de trabajo del grupo y generar ideas sobre cómo abordar el proyecto. Es esencial integrar al grupo de estadística asignado y contactar al estudiante de estadística lo antes posible para garantizar el logro de los objetivos.
-
-    
-    
-1. **Reunión de seguimiento inicial:**
-
-        
-1. **Objetivo:** Monitorear el progreso del proyecto, identificar posibles obstáculos y definir acciones correctivas.
-
-    
-1. **Reunión de revisión intermedia:**
-
-1. **Objetivo:** Evaluar los resultados obtenidos hasta el momento, reajustar el plan de trabajo si es necesario y definir las tareas pendientes.
-
-    
-1. **Reunión de cierre:**
-
-        
-1. **Objetivo:** Finalizar el proyecto, revisar todos los entregables, discutir lecciones aprendidas y prepararse para la presentación final.
-
-
-
-\subsection{Distribución de Puntos}
-
-Dada la contribución y el compromiso de cada integrante, la distribución de los 100 puntos es:
-
-    
-1. David Santiago Ortiz Almanza: $33.\overline{3}$ puntos.
-    
-1. David Santiago Vargas Prada: $33.\overline{3}$ puntos.
-    
-1. Juan Esteban Cuellar Argotty: $33.\overline{3}$ puntos.
-
-
 \subsection{Puntos a mejorar }
 
 
@@ -365,7 +249,7 @@ Dada la contribución y el compromiso de cada integrante, la distribución de lo
 
 
 
-
+CONc;lls
     
 1.  Gracias a la aplicación web, UNFPA podrá optimizar sus procesos de clasificación y análisis de textos relacionados con los ODS, lo que permitirá un seguimiento más efectivo y eficiente de los mismos.
     
