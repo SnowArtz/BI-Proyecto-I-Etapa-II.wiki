@@ -14,15 +14,15 @@ El proceso de automatización se centra en la transformación y preparación de 
     
 1. Preparación de Datos:
 
-    Función de Preprocesamiento de Texto: Esta función, llamada `preprocess\_text`, tiene como objetivo limpiar y normalizar los datos textuales. El preprocesamiento es esencial para garantizar que los datos ingresados al modelo analítico sean coherentes y representativos.
-    Las etapas dentro de esta función son:\\
+    Función de Preprocesamiento de Texto: Esta función, llamada `preprocess_text`, tiene como objetivo limpiar y normalizar los datos textuales. El preprocesamiento es esencial para garantizar que los datos ingresados al modelo analítico sean coherentes y representativos.
+    Las etapas dentro de esta función son:
 
     
         
-1. Reemplazo de múltiples caracteres: Para esto, se ha creado un mapa `multi\_char\_map` que define ciertos caracteres o cadenas de caracteres que deben ser reemplazados.
+1. Reemplazo de múltiples caracteres: Para esto, se ha creado un mapa `multi_char_map` que define ciertos caracteres o cadenas de caracteres que deben ser reemplazados.
 
         
-1. Eliminación de URLs: Utilizando una expresión regular (`url\_pattern`), todas las URLs presentes en el texto son eliminadas.
+1. Eliminación de URLs: Utilizando una expresión regular (`url_pattern`), todas las URLs presentes en el texto son eliminadas.
 
         
 1. Sustitución de ciertos caracteres: Se sustituyen los guiones y barras por espacios en blanco para separar palabras.
@@ -34,10 +34,10 @@ El proceso de automatización se centra en la transformación y preparación de 
 1. Conversión a minúsculas: Esto asegura que el texto tenga una representación uniforme.
 
         
-1. Tokenización y Lematización: Se divide el texto en palabras individuales o "tokens" y se lematizan para llevarlas a su forma base. Además, se eliminan las palabras que están en la lista `stop\_words` y aquellas que tienen una longitud inferior a 2 caracteres.
+1. Tokenización y Lematización: Se divide el texto en palabras individuales o "tokens" y se lematizan para llevarlas a su forma base. Además, se eliminan las palabras que están en la lista `stop_words` y aquellas que tienen una longitud inferior a 2 caracteres.
 
         
-1. Sustitución de caracteres individuales: Por medio del mapa `single\_char\_map`, se realizan reemplazos de caracteres individuales.
+1. Sustitución de caracteres individuales: Por medio del mapa `single_char_map`, se realizan reemplazos de caracteres individuales.
 
         
 1. Normalización del espacio: Se eliminan los espacios extra para que haya un único espacio entre cada palabra.
@@ -46,16 +46,16 @@ El proceso de automatización se centra en la transformación y preparación de 
     
 1. Vectorización:
 
-    Para convertir el texto preprocesado en una forma que pueda ser analizada por algoritmos de aprendizaje automático, se utiliza la técnica de vectorización TF-IDF (Term Frequency-Inverse Document Frequency). Esta técnica transforma el texto en un vector donde cada palabra o término tiene un peso que refleja su importancia en el documento en relación con un conjunto de documentos. \\
+    Para convertir el texto preprocesado en una forma que pueda ser analizada por algoritmos de aprendizaje automático, se utiliza la técnica de vectorización TF-IDF (Term Frequency-Inverse Document Frequency). Esta técnica transforma el texto en un vector donde cada palabra o término tiene un peso que refleja su importancia en el documento en relación con un conjunto de documentos. 
 
-    Para esto, se emplea `TfidfVectorizer` de la biblioteca `sklearn.feature\_extraction.text`. Esta herramienta permite transformar el texto en vectores numéricos que representan la importancia de cada palabra en el texto en relación con un corpus de documentos. \\
+    Para esto, se emplea `TfidfVectorizer` de la biblioteca `sklearn.feature_extraction.text`. Esta herramienta permite transformar el texto en vectores numéricos que representan la importancia de cada palabra en el texto en relación con un corpus de documentos. 
 
     
 1. Pipeline:
 
-    Un \textit{pipeline es una forma secuencial y ordenada de procesar los datos. En este caso, se han incorporado las dos etapas anteriores (preprocesamiento y vectorización) en el \textit{pipeline. Esto asegura que el texto ingresado sea transformado adecuadamente antes de ser analizado o utilizado por el modelo analítico.
+    Un pipeline es una forma secuencial y ordenada de procesar los datos. En este caso, se han incorporado las dos etapas anteriores (preprocesamiento y vectorización) en el pipeline. Esto asegura que el texto ingresado sea transformado adecuadamente antes de ser analizado o utilizado por el modelo analítico.
 
-    La ventaja de usar un \textit{pipeline es que permite automatizar y estandarizar el flujo de trabajo, asegurando que los datos pasen por todas las etapas necesarias en el orden correcto.
+    La ventaja de usar un pipeline es que permite automatizar y estandarizar el flujo de trabajo, asegurando que los datos pasen por todas las etapas necesarias en el orden correcto.
 
 ## Construcción del
 modelo
@@ -63,18 +63,18 @@ Para la construcción del modelo de clasificación de textos, se optó por utili
 
 Una vez que se representaron los textos con TFIDF, se seleccionó el algoritmo Ridge Classifier para la construcción del modelo. Esta elección se basó en su alto desempeño y eficiencia, evidenciado en tiempos de entrenamiento y predicción reducidos en comparación con otros algoritmos.
 
-Para garantizar que el modelo tuviera un desempeño óptimo y evitar el sobreajuste, se realizó una búsqueda exhaustiva de hiperparámetros en malla a través de la técnica de validación cruzada. Esta técnica asegura que el modelo sea evaluado en diferentes conjuntos de datos de entrenamiento y validación, lo que proporciona una evaluación más robusta y confiable.\\
+Para garantizar que el modelo tuviera un desempeño óptimo y evitar el sobreajuste, se realizó una búsqueda exhaustiva de hiperparámetros en malla a través de la técnica de validación cruzada. Esta técnica asegura que el modelo sea evaluado en diferentes conjuntos de datos de entrenamiento y validación, lo que proporciona una evaluación más robusta y confiable.
 
 Los hiperparámetros seleccionados para el Ridge Classifier fueron:
 
     
-1. **random\_state:** 42
+1. **random_state:** 42
     
 1. **alpha:** 1
     
-1. **class\_weight:** 'balanced'
+1. **class_weight:** 'balanced'
     
-1. **fit\_intercept:** False
+1. **fit_intercept:** False
     
 1. **positive:** True
     
