@@ -165,30 +165,10 @@ A pesar de esto decidimos aplicar algunas mejoras al modelo que serán explicada
 Tras analizar los resultados obtenidos en la etapa anterior, se identificó que, aunque el algoritmo Random Forest con representación TF-IDF mostró un destacado desempeño, el tiempo requerido para su entrenamiento y clasificación de nuevos textos era considerablemente alto. Por ello, se exploraron alternativas, destacando el algoritmo Ridge Classifier. Este no solo superó el rendimiento de Random Forest en las etapas de validación y prueba, sino que además demostró ser notablemente más eficiente en términos de tiempo, siendo 45 veces más rápido al reducir el tiempo de 9,13 segundos a tan solo 0,2 segundos. Dado este hallazgo, hemos optado por el Ridge Classifier con TF-IDF como nuestro modelo de predicción seleccionado.
 
 
----
- &
-   &
-  F1 Score &
-   \\ \cline{3-5
-Algorithm &
-  Representation &
-  Validation Set\\ (K-Fold C=5) &
-  Test \\ Set &
-  **\begin{tabular**[c]{@{c@{Difference\\ Validation\\ Test &
-  Time\\ \\ (600 Predictions) \\ ---
-**Random Forest** &
-  **TF-IDF** &
-  98,41\% &
-  99,17\% &
-  0,76\% &
-  9,13 segundos \\ ---
-
-**Ridge Classifier** &
-  **TF-IDF** &
-  92D05098,87\% &
-  92D05099,33\% &
-  0,46\% &
-  0,2 segundos \\ ---
+| **Algorithm** | **Representation** | **F1 Score (Validation Set K-Fold C=5)** | **F1 Score (Test Set)** | **Difference Validation-Test** | **Time** |
+|---------------|--------------------|------------------------------------------|-------------------------|-------------------------------| -------------------------------|
+| Random Forest Tree | TF-IDF | 98,41% | 99,17% | 0,76% | 9.13 segundos |
+| Ridge Classifier | TF-IDF | 98,87% | 99,33% | 0,46% | 0.2 segundos |
 
 
 
