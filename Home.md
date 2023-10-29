@@ -1,5 +1,5 @@
 
-\section{Introducción}
+# Introducción
 
 Dentro del compromiso global de alcanzar un desarrollo sostenible, la Organización de las Naciones Unidas estableció la Agenda 2030, con objetivos enfocados en desafíos como la pobreza, salud y educación. En este contexto, el Fondo de Poblaciones de las Naciones Unidas (UNFPA), en alianza con la Universidad de los Andes, ha puesto énfasis en la clasificación y análisis de información textual vinculada a estas metas. Para potenciar este trabajo, en la etapa dos desarrollamos un enfoque centrado en la automatización de la analítica de textos. Esta fase busca integrar de manera efectiva a profesionales clave como el científico de datos, el ingeniero de datos y el ingeniero de software. El propósito es crear una herramienta basada en aprendizaje automático capaz de procesar textos y asociarlos con los objetivos de desarrollo sostenible de manera ágil. Además, se aspira a diseñar una aplicación intuitiva para que los usuarios interactúen con los resultados, facilitando decisiones basadas en el análisis proporcionado. Esta etapa es un paso crucial hacia la optimización y automatización de procesos, permitiendo una valoración más detallada de las percepciones y desafíos locales en torno al desarrollo sostenible.
 
