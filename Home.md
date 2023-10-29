@@ -1,12 +1,12 @@
 
-# Introducción
+#Introducción
 
 Dentro del compromiso global de alcanzar un desarrollo sostenible, la Organización de las Naciones Unidas estableció la Agenda 2030, con objetivos enfocados en desafíos como la pobreza, salud y educación. En este contexto, el Fondo de Poblaciones de las Naciones Unidas (UNFPA), en alianza con la Universidad de los Andes, ha puesto énfasis en la clasificación y análisis de información textual vinculada a estas metas. Para potenciar este trabajo, en la etapa dos desarrollamos un enfoque centrado en la automatización de la analítica de textos. Esta fase busca integrar de manera efectiva a profesionales clave como el científico de datos, el ingeniero de datos y el ingeniero de software. El propósito es crear una herramienta basada en aprendizaje automático capaz de procesar textos y asociarlos con los objetivos de desarrollo sostenible de manera ágil. Además, se aspira a diseñar una aplicación intuitiva para que los usuarios interactúen con los resultados, facilitando decisiones basadas en el análisis proporcionado. Esta etapa es un paso crucial hacia la optimización y automatización de procesos, permitiendo una valoración más detallada de las percepciones y desafíos locales en torno al desarrollo sostenible.
 
 
 
-\section{Fases de Automatización y Despliegue del Modelo}
-\subsection{Proceso de automatización del proceso de preparación de datos}
+#Fases de Automatización y Despliegue del Modelo
+##Proceso de automatización del proceso de preparación de datos
 
 El proceso de automatización se centra en la transformación y preparación de datos textuales para posterior análisis. Aquí se describe detalladamente el procedimiento:\\
 
@@ -53,12 +53,12 @@ El proceso de automatización se centra en la transformación y preparación de 
     
 1. Pipeline:
 
-    Un \textit{pipeline} es una forma secuencial y ordenada de procesar los datos. En este caso, se han incorporado las dos etapas anteriores (preprocesamiento y vectorización) en el \textit{pipeline}. Esto asegura que el texto ingresado sea transformado adecuadamente antes de ser analizado o utilizado por el modelo analítico.
+    Un \textit{pipeline es una forma secuencial y ordenada de procesar los datos. En este caso, se han incorporado las dos etapas anteriores (preprocesamiento y vectorización) en el \textit{pipeline. Esto asegura que el texto ingresado sea transformado adecuadamente antes de ser analizado o utilizado por el modelo analítico.
 
-    La ventaja de usar un \textit{pipeline} es que permite automatizar y estandarizar el flujo de trabajo, asegurando que los datos pasen por todas las etapas necesarias en el orden correcto.
+    La ventaja de usar un \textit{pipeline es que permite automatizar y estandarizar el flujo de trabajo, asegurando que los datos pasen por todas las etapas necesarias en el orden correcto.
 
-\subsection{Construcción del
-modelo}
+##Construcción del
+modelo
 Para la construcción del modelo de clasificación de textos, se optó por utilizar la representación TFIDF (Term Frequency-Inverse Document Frequency) de los textos. TFIDF es una métrica que refleja la importancia de una palabra en un documento con respecto a una colección de documentos. Es ampliamente utilizada en la recuperación de información y clasificación de textos.
 
 Una vez que se representaron los textos con TFIDF, se seleccionó el algoritmo Ridge Classifier para la construcción del modelo. Esta elección se basó en su alto desempeño y eficiencia, evidenciado en tiempos de entrenamiento y predicción reducidos en comparación con otros algoritmos.
@@ -66,7 +66,7 @@ Una vez que se representaron los textos con TFIDF, se seleccionó el algoritmo R
 Para garantizar que el modelo tuviera un desempeño óptimo y evitar el sobreajuste, se realizó una búsqueda exhaustiva de hiperparámetros en malla a través de la técnica de validación cruzada. Esta técnica asegura que el modelo sea evaluado en diferentes conjuntos de datos de entrenamiento y validación, lo que proporciona una evaluación más robusta y confiable.\\
 
 Los hiperparámetros seleccionados para el Ridge Classifier fueron:
-\begin{itemize}
+\begin{itemize
     
 1. **random\_state:** 42
     
@@ -81,40 +81,40 @@ Los hiperparámetros seleccionados para el Ridge Classifier fueron:
 1. **solver:** 'auto'
     
 1. **tol:** 1e-06
-\end{itemize}
+\end{itemize
 
 Con estos parámetros, el modelo obtuvo un desempeño sobresaliente en las etapas de validación y prueba. Específicamente, el modelo alcanzó un F1-Score de 0.9887 en la etapa de validación y de 0.9933 en la etapa de prueba.
-\subsection{Persistencia del modelo y acceso por medio de API}
-\subsubsection{Creación del Pipeline}
+##Persistencia del modelo y acceso por medio de API
+\subsubsection{Creación del Pipeline
 
 
 Se empleó la clase Pipeline de la biblioteca sklearn.pipeline para construir un flujo de trabajo secuencial que agrupa varios pasos del proceso de modelado. El pipeline construido consta de tres etapas principales:
-\begin{itemize}
+\begin{itemize
     
 1. **Preprocesador ('preprocessor')**: Utiliza un transformador de función, FunctionTransformer, que se encarga de aplicar la función process\_data del objeto DataProcessor al texto ingresado. Aquí, se asegura que los datos sean procesados de acuerdo con las reglas y transformaciones definidas en la función process\_data. La opción validate=False indica que no se realizarán comprobaciones de validación en los datos de entrada durante la transformación.
     
 1. **Vectorizador ('vectorizer')**: Usa CountVectorizer, que es una herramienta de la biblioteca sklearn que convierte una colección de documentos de texto en una matriz de recuentos de tokens. Esta matriz numérica representa la frecuencia con la que aparece cada palabra o token en cada documento.
     
 1. **Clasificador ('classifier')**:Emplea el algoritmo RidgeClassifier, que es un método de ensamblado basado en árboles de decisión. Para este clasificador, se especificaron diversos hiperparámetros como el estado aleatorio, alpha, class weight, entre otros.
-\end{itemize}
-\subsubsection{Persistencia del Modelo}
+\end{itemize
+\subsubsection{Persistencia del Modelo
 Después de entrenar el modelo (o pipeline en este caso), se guardó la estructura y los parámetros aprendidos para poder reutilizarlos en el futuro sin tener que reentrenar desde cero. En este contexto:
-\begin{itemize}
+\begin{itemize
     
 1. **Formato .pkl (Pickle)**:Se eligió guardar el modelo en formato .pkl utilizando la serialización de Python, comúnmente conocida como "pickling". Esta técnica permite guardar objetos de Python en un formato binario que puede ser cargado posteriormente para recuperar el objeto en su estado original. Es especialmente útil para modelos de aprendizaje automático, ya que permite una rápida recuperación del modelo sin pérdida de información.
     
 1. **Uso Posterior**:Una vez que el modelo ha sido guardado en el formato .pkl, puede ser cargado en cualquier momento para hacer predicciones con nuevos datos o incluso para continuar con el proceso de entrenamiento si es necesario.
-\end{itemize}
+\end{itemize
 
-\subsubsection{Implementación del Servicio Web con FastAPI}
+\subsubsection{Implementación del Servicio Web con FastAPI
 
-\begin{itemize}
+\begin{itemize
 
     
 1. Inicialización y Configuración: Se creó una instancia de FastAPI y se configuró el middleware CORS para permitir solicitudes de varios orígenes.
 
     
-1. Carga del Modelo: Al iniciar el servicio, se carga el \textit{pipeline} guardado usando `joblib` y se entrena con un conjunto de datos preexistente.
+1. Carga del Modelo: Al iniciar el servicio, se carga el \textit{pipeline guardado usando `joblib` y se entrena con un conjunto de datos preexistente.
 
     
 1. EndPoints del API:
@@ -132,10 +132,10 @@ Después de entrenar el modelo (o pipeline en este caso), se guardó la estructu
         
 1. Matriz de Confusión: Tras el reentrenamiento, los usuarios pueden visualizar la matriz de confusión generada para evaluar el rendimiento del modelo.
     
-\end{itemize}
+\end{itemize
 
-\section{Desarrollo de la aplicación y justificación}
-\subsection{El Rol del UNFPA y la Conexión Estratégica con la Aplicación de Clasificación de Textos}
+#Desarrollo de la aplicación y justificación
+##El Rol del UNFPA y la Conexión Estratégica con la Aplicación de Clasificación de Textos
 
 El UNFPA, con su compromiso hacia la promoción y seguimiento de los Objetivos de Desarrollo Sostenible (ODS), desempeña un papel vital en la esfera global de desarrollo sostenible. Una parte fundamental de su misión es el equipo encargado de clasificar y analizar textos relacionados con los ODS. Sin embargo, la clasificación manual de estos textos puede ser un proceso largo y propenso a errores.
 
@@ -146,14 +146,14 @@ En cuanto a la funcionalidad, la aplicación ofrece una gama de opciones diseña
 Más allá de la simple clasificación, entendemos la importancia de la mejora continua. Por ello, ofrecemos a los usuarios la opción de contribuir al crecimiento y refinamiento del modelo subiendo más datos de entrenamiento. Esta función de reentrenamiento permite que el modelo evolucione y se adapte, garantizando resultados cada vez más precisos a medida que se procesa más información.
 
 En resumen, nuestra aplicación no solo busca optimizar un proceso, sino que se esfuerza por ser una herramienta dinámica y en constante evolución. Al proporcionar al UNFPA una solución que es tanto eficiente como adaptativa, esperamos potenciar su capacidad de actuar de manera efectiva y significativa en la promoción y seguimiento de los ODS.
-\subsection{Contacto con grupo de estadística}
+##Contacto con grupo de estadística
 Al buscar colaboración con el grupo de estadística para el trabajo transdisciplinario, intentamos establecer contacto con Sofia Garcia Peña, quien es parte de dicho grupo. Su dirección de correo electrónico es s.garciap2@uniandes.edu.co. A continuación, presentamos capturas de los correos enviados en nuestros intentos de comunicarnos con ella; sin embargo, no recibimos respuesta por su parte.
-\begin{figure}[H]
+\begin{figure[H]
     \centering
     ![Image](evidencia.png)
     *Correos enviados al grupo de estadística*
     
-\end{figure}
+\end{figure
 A pesar de esto decidimos aplicar algunas mejoras al modelo que serán explicadas con profundidad en la sección de resultados.
 
 
@@ -162,23 +162,23 @@ A pesar de esto decidimos aplicar algunas mejoras al modelo que serán explicada
 
 
 
-\section{Resultados}
+#Resultados
 
-\subsection{Resultados cuantitativos del modelo}
+##Resultados cuantitativos del modelo
 Tras analizar los resultados obtenidos en la etapa anterior, se identificó que, aunque el algoritmo Random Forest con representación TF-IDF mostró un destacado desempeño, el tiempo requerido para su entrenamiento y clasificación de nuevos textos era considerablemente alto. Por ello, se exploraron alternativas, destacando el algoritmo Ridge Classifier. Este no solo superó el rendimiento de Random Forest en las etapas de validación y prueba, sino que además demostró ser notablemente más eficiente en términos de tiempo, siendo 45 veces más rápido al reducir el tiempo de 9,13 segundos a tan solo 0,2 segundos. Dado este hallazgo, hemos optado por el Ridge Classifier con TF-IDF como nuestro modelo de predicción seleccionado.
 
 
 ---
  &
    &
-  F1 Score} &
-   \\ \cline{3-5}
-Algorithm} &
-  Representation} &
-  }}Validation Set\\ (K-Fold C=5)} &
-  }}Test \\ Set} &
-  **\begin{tabular**[c]{@{}c@{}}Difference\\ Validation\\ Test} &
-  }}Time\\ \\ (600 Predictions)} \\ ---
+  F1 Score &
+   \\ \cline{3-5
+Algorithm &
+  Representation &
+  Validation Set\\ (K-Fold C=5) &
+  Test \\ Set &
+  **\begin{tabular**[c]{@{c@{Difference\\ Validation\\ Test &
+  Time\\ \\ (600 Predictions) \\ ---
 **Random Forest** &
   **TF-IDF** &
   98,41\% &
@@ -188,56 +188,56 @@ Algorithm} &
 
 **Ridge Classifier** &
   **TF-IDF** &
-  92D050}98,87\% &
-  92D050}99,33\% &
+  92D05098,87\% &
+  92D05099,33\% &
   0,46\% &
   0,2 segundos \\ ---
 
 
 
-\begin{figure}[H]
+\begin{figure[H]
     \centering
     ![Image](modelperformance.png)
     *Comparación de todos los algoritmos*
     
-\end{figure}
+\end{figure
 En la anterior gráfica, podemos observar una comparación detallada de diversos modelos que utlizamos en el proyecto utilizando dos representaciones de texto: TF-IDF y BOW (Bag of Words). El gráfico de dispersión nos muestra, en el eje horizontal, el F1 Score, que es una métrica de desempeño, y en el eje vertical, el tiempo de ejecución en segundos. Lo más resaltante de la gráfica es el desempeño del modelo Ridge Classifier con TF-IDF, representado por un punto naranja. Este modelo destaca no solo por su alto F1 Score, acercándose al extremo derecho del gráfico, sino también por su eficiencia en tiempo, siendo uno de los modelos que se ejecuta más rápidamente. Esta combinación lo posiciona como el modelo más equilibrado, ofreciendo alta precisión con una rapidez impresionante en comparación con los demás modelos presentados. Es por esto que para la aplicación web optamos por este modelo.
-\begin{figure}[H]
+\begin{figure[H]
     \centering
     ![Image](confusion_matrix_inicial.png)
     *Matriz de confusión de Ridge Classifier con TF-IDF*
     
-\end{figure}
+\end{figure
 Finalmente, tenemos la nueva matriz de confusión obtenida con el nuevo modelo utilizado.
 
-\subsection{Resultado final de la aplicación}
+##Resultado final de la aplicación
 La página de inicio destaca la colaboración con las Naciones Unidas, subrayando la relevancia de nuestro proyecto para la UNFPA. Se brinda una descripción sucinta del proyecto, enfatizando su capacidad para clasificar textos según tres Objetivos de Desarrollo Sostenible (ODS) específicos: "Agua limpia y saneamiento", "Energía asequible y no contaminante", y "Paz, justicia e instituciones sólidas". Cada ODS se presenta con un ícono distintivo, ofreciendo una vista visualmente agradable y directa de la aplicación, además de ofrecer el botón para direccionar a la vista de predicción directamente. A continuación, se puede observar como quedó esta vista de inicio.
-\begin{figure}[H]
+\begin{figure[H]
     \centering
     ![Image](inicio_pagina.png)
     *Página de inicio*
     
-\end{figure}
+\end{figure
 
 En la página 'Predecir', los usuarios tienen dos opciones interactivas para clasificar textos según los Objetivos de Desarrollo Sostenible (ODS). Primero, pueden introducir un texto individualmente en el espacio provisto. Al pulsar el botón 'Enviar', se resalta el ícono correspondiente al ODS relacionado con el contenido del texto. Alternativamente, los usuarios pueden cargar un archivo .csv que contenga múltiples textos. Tras procesarlos, la plataforma devuelve un archivo con cada texto junto a su clasificación ODS correspondiente, facilitando la categorización en masa. Esta interfaz, visualmente intuitiva y funcional, maximiza la eficiencia y la accesibilidad para los usuarios.
-\begin{figure}[H]
+\begin{figure[H]
     \centering
     ![Image](predecir_pagina.png)
     *Página de predecir*
     
-\end{figure}
+\end{figure
 Finalmente, en la sección de reentrenamiento del modelo, los usuarios tienen la oportunidad de subir un archivo con nuevos datos etiquetados. Esta funcionalidad permite que el modelo se adapte y mejore con la introducción de estos nuevos datos. Al hacerlo, se generará y mostrará una matriz de confusión actualizada, así como las métricas revisadas del modelo. Esta característica es especialmente valiosa para los usuarios de UNFPA, ya que les permite observar en tiempo real cómo el modelo se optimiza y refina con la incorporación de nuevos conjuntos de datos. Es esencial asegurarse de que los datos proporcionados estén en el formato correcto para garantizar una integración sin problemas y un reentrenamiento eficaz del modelo.
-\begin{figure}[H]
+\begin{figure[H]
     \centering
     ![Image](reentrenar_pagina.png)
     *Página de reentrenamiento*
     
-\end{figure}
+\end{figure
 
 
 
 
-\subsection{Puntos a mejorar }
+##Puntos a mejorar 
 
 
     
