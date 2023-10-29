@@ -66,7 +66,7 @@ Una vez que se representaron los textos con TFIDF, se seleccionó el algoritmo R
 Para garantizar que el modelo tuviera un desempeño óptimo y evitar el sobreajuste, se realizó una búsqueda exhaustiva de hiperparámetros en malla a través de la técnica de validación cruzada. Esta técnica asegura que el modelo sea evaluado en diferentes conjuntos de datos de entrenamiento y validación, lo que proporciona una evaluación más robusta y confiable.\\
 
 Los hiperparámetros seleccionados para el Ridge Classifier fueron:
-\begin{itemize
+
     
 1. **random\_state:** 42
     
@@ -81,40 +81,39 @@ Los hiperparámetros seleccionados para el Ridge Classifier fueron:
 1. **solver:** 'auto'
     
 1. **tol:** 1e-06
-\end{itemize
+
 
 Con estos parámetros, el modelo obtuvo un desempeño sobresaliente en las etapas de validación y prueba. Específicamente, el modelo alcanzó un F1-Score de 0.9887 en la etapa de validación y de 0.9933 en la etapa de prueba.
 ## Persistencia del modelo y acceso por medio de API
-\subsubsection{Creación del Pipeline
+### Creación del Pipeline
 
 
 Se empleó la clase Pipeline de la biblioteca sklearn.pipeline para construir un flujo de trabajo secuencial que agrupa varios pasos del proceso de modelado. El pipeline construido consta de tres etapas principales:
-\begin{itemize
+
     
-1. **Preprocesador ('preprocessor')**: Utiliza un transformador de función, FunctionTransformer, que se encarga de aplicar la función process\_data del objeto DataProcessor al texto ingresado. Aquí, se asegura que los datos sean procesados de acuerdo con las reglas y transformaciones definidas en la función process\_data. La opción validate=False indica que no se realizarán comprobaciones de validación en los datos de entrada durante la transformación.
+1. **Preprocesador ('preprocessor')**: Utiliza un transformador de función, FunctionTransformer, que se encarga de aplicar la función process_data del objeto DataProcessor al texto ingresado. Aquí, se asegura que los datos sean procesados de acuerdo con las reglas y transformaciones definidas en la función process_data. La opción validate=False indica que no se realizarán comprobaciones de validación en los datos de entrada durante la transformación.
     
 1. **Vectorizador ('vectorizer')**: Usa CountVectorizer, que es una herramienta de la biblioteca sklearn que convierte una colección de documentos de texto en una matriz de recuentos de tokens. Esta matriz numérica representa la frecuencia con la que aparece cada palabra o token en cada documento.
     
 1. **Clasificador ('classifier')**:Emplea el algoritmo RidgeClassifier, que es un método de ensamblado basado en árboles de decisión. Para este clasificador, se especificaron diversos hiperparámetros como el estado aleatorio, alpha, class weight, entre otros.
-\end{itemize
-\subsubsection{Persistencia del Modelo
+
+### Persistencia del Modelo
 Después de entrenar el modelo (o pipeline en este caso), se guardó la estructura y los parámetros aprendidos para poder reutilizarlos en el futuro sin tener que reentrenar desde cero. En este contexto:
-\begin{itemize
+
     
 1. **Formato .pkl (Pickle)**:Se eligió guardar el modelo en formato .pkl utilizando la serialización de Python, comúnmente conocida como "pickling". Esta técnica permite guardar objetos de Python en un formato binario que puede ser cargado posteriormente para recuperar el objeto en su estado original. Es especialmente útil para modelos de aprendizaje automático, ya que permite una rápida recuperación del modelo sin pérdida de información.
     
 1. **Uso Posterior**:Una vez que el modelo ha sido guardado en el formato .pkl, puede ser cargado en cualquier momento para hacer predicciones con nuevos datos o incluso para continuar con el proceso de entrenamiento si es necesario.
-\end{itemize
 
-\subsubsection{Implementación del Servicio Web con FastAPI
 
-\begin{itemize
+### Implementación del Servicio Web con FastAPI
+
 
     
 1. Inicialización y Configuración: Se creó una instancia de FastAPI y se configuró el middleware CORS para permitir solicitudes de varios orígenes.
 
     
-1. Carga del Modelo: Al iniciar el servicio, se carga el \textit{pipeline guardado usando `joblib` y se entrena con un conjunto de datos preexistente.
+1. Carga del Modelo: Al iniciar el servicio, se carga el pipeline guardado usando `joblib` y se entrena con un conjunto de datos preexistente.
 
     
 1. EndPoints del API:
@@ -131,8 +130,7 @@ Después de entrenar el modelo (o pipeline en este caso), se guardó la estructu
 
         
 1. Matriz de Confusión: Tras el reentrenamiento, los usuarios pueden visualizar la matriz de confusión generada para evaluar el rendimiento del modelo.
-    
-\end{itemize
+
 
 # Desarrollo de la aplicación y justificación
 ## El Rol del UNFPA y la Conexión Estratégica con la Aplicación de Clasificación de Textos
@@ -249,7 +247,7 @@ Finalmente, en la sección de reentrenamiento del modelo, los usuarios tienen la
 
 
 
-CONc;lls
+# Conclusiones
     
 1.  Gracias a la aplicación web, UNFPA podrá optimizar sus procesos de clasificación y análisis de textos relacionados con los ODS, lo que permitirá un seguimiento más efectivo y eficiente de los mismos.
     
