@@ -1,12 +1,12 @@
 
-#Introducción
+# Introducción
 
 Dentro del compromiso global de alcanzar un desarrollo sostenible, la Organización de las Naciones Unidas estableció la Agenda 2030, con objetivos enfocados en desafíos como la pobreza, salud y educación. En este contexto, el Fondo de Poblaciones de las Naciones Unidas (UNFPA), en alianza con la Universidad de los Andes, ha puesto énfasis en la clasificación y análisis de información textual vinculada a estas metas. Para potenciar este trabajo, en la etapa dos desarrollamos un enfoque centrado en la automatización de la analítica de textos. Esta fase busca integrar de manera efectiva a profesionales clave como el científico de datos, el ingeniero de datos y el ingeniero de software. El propósito es crear una herramienta basada en aprendizaje automático capaz de procesar textos y asociarlos con los objetivos de desarrollo sostenible de manera ágil. Además, se aspira a diseñar una aplicación intuitiva para que los usuarios interactúen con los resultados, facilitando decisiones basadas en el análisis proporcionado. Esta etapa es un paso crucial hacia la optimización y automatización de procesos, permitiendo una valoración más detallada de las percepciones y desafíos locales en torno al desarrollo sostenible.
 
 
 
-#Fases de Automatización y Despliegue del Modelo
-##Proceso de automatización del proceso de preparación de datos
+# Fases de Automatización y Despliegue del Modelo
+# # Proceso de automatización del proceso de preparación de datos
 
 El proceso de automatización se centra en la transformación y preparación de datos textuales para posterior análisis. Aquí se describe detalladamente el procedimiento:\\
 
@@ -57,7 +57,7 @@ El proceso de automatización se centra en la transformación y preparación de 
 
     La ventaja de usar un \textit{pipeline es que permite automatizar y estandarizar el flujo de trabajo, asegurando que los datos pasen por todas las etapas necesarias en el orden correcto.
 
-##Construcción del
+# # Construcción del
 modelo
 Para la construcción del modelo de clasificación de textos, se optó por utilizar la representación TFIDF (Term Frequency-Inverse Document Frequency) de los textos. TFIDF es una métrica que refleja la importancia de una palabra en un documento con respecto a una colección de documentos. Es ampliamente utilizada en la recuperación de información y clasificación de textos.
 
@@ -84,7 +84,7 @@ Los hiperparámetros seleccionados para el Ridge Classifier fueron:
 \end{itemize
 
 Con estos parámetros, el modelo obtuvo un desempeño sobresaliente en las etapas de validación y prueba. Específicamente, el modelo alcanzó un F1-Score de 0.9887 en la etapa de validación y de 0.9933 en la etapa de prueba.
-##Persistencia del modelo y acceso por medio de API
+# # Persistencia del modelo y acceso por medio de API
 \subsubsection{Creación del Pipeline
 
 
@@ -134,8 +134,8 @@ Después de entrenar el modelo (o pipeline en este caso), se guardó la estructu
     
 \end{itemize
 
-#Desarrollo de la aplicación y justificación
-##El Rol del UNFPA y la Conexión Estratégica con la Aplicación de Clasificación de Textos
+# Desarrollo de la aplicación y justificación
+# # El Rol del UNFPA y la Conexión Estratégica con la Aplicación de Clasificación de Textos
 
 El UNFPA, con su compromiso hacia la promoción y seguimiento de los Objetivos de Desarrollo Sostenible (ODS), desempeña un papel vital en la esfera global de desarrollo sostenible. Una parte fundamental de su misión es el equipo encargado de clasificar y analizar textos relacionados con los ODS. Sin embargo, la clasificación manual de estos textos puede ser un proceso largo y propenso a errores.
 
@@ -146,7 +146,7 @@ En cuanto a la funcionalidad, la aplicación ofrece una gama de opciones diseña
 Más allá de la simple clasificación, entendemos la importancia de la mejora continua. Por ello, ofrecemos a los usuarios la opción de contribuir al crecimiento y refinamiento del modelo subiendo más datos de entrenamiento. Esta función de reentrenamiento permite que el modelo evolucione y se adapte, garantizando resultados cada vez más precisos a medida que se procesa más información.
 
 En resumen, nuestra aplicación no solo busca optimizar un proceso, sino que se esfuerza por ser una herramienta dinámica y en constante evolución. Al proporcionar al UNFPA una solución que es tanto eficiente como adaptativa, esperamos potenciar su capacidad de actuar de manera efectiva y significativa en la promoción y seguimiento de los ODS.
-##Contacto con grupo de estadística
+# # Contacto con grupo de estadística
 Al buscar colaboración con el grupo de estadística para el trabajo transdisciplinario, intentamos establecer contacto con Sofia Garcia Peña, quien es parte de dicho grupo. Su dirección de correo electrónico es s.garciap2@uniandes.edu.co. A continuación, presentamos capturas de los correos enviados en nuestros intentos de comunicarnos con ella; sin embargo, no recibimos respuesta por su parte.
 \begin{figure[H]
     \centering
@@ -162,9 +162,9 @@ A pesar de esto decidimos aplicar algunas mejoras al modelo que serán explicada
 
 
 
-#Resultados
+# Resultados
 
-##Resultados cuantitativos del modelo
+# # Resultados cuantitativos del modelo
 Tras analizar los resultados obtenidos en la etapa anterior, se identificó que, aunque el algoritmo Random Forest con representación TF-IDF mostró un destacado desempeño, el tiempo requerido para su entrenamiento y clasificación de nuevos textos era considerablemente alto. Por ello, se exploraron alternativas, destacando el algoritmo Ridge Classifier. Este no solo superó el rendimiento de Random Forest en las etapas de validación y prueba, sino que además demostró ser notablemente más eficiente en términos de tiempo, siendo 45 veces más rápido al reducir el tiempo de 9,13 segundos a tan solo 0,2 segundos. Dado este hallazgo, hemos optado por el Ridge Classifier con TF-IDF como nuestro modelo de predicción seleccionado.
 
 
@@ -210,7 +210,7 @@ En la anterior gráfica, podemos observar una comparación detallada de diversos
 \end{figure
 Finalmente, tenemos la nueva matriz de confusión obtenida con el nuevo modelo utilizado.
 
-##Resultado final de la aplicación
+# # Resultado final de la aplicación
 La página de inicio destaca la colaboración con las Naciones Unidas, subrayando la relevancia de nuestro proyecto para la UNFPA. Se brinda una descripción sucinta del proyecto, enfatizando su capacidad para clasificar textos según tres Objetivos de Desarrollo Sostenible (ODS) específicos: "Agua limpia y saneamiento", "Energía asequible y no contaminante", y "Paz, justicia e instituciones sólidas". Cada ODS se presenta con un ícono distintivo, ofreciendo una vista visualmente agradable y directa de la aplicación, además de ofrecer el botón para direccionar a la vista de predicción directamente. A continuación, se puede observar como quedó esta vista de inicio.
 \begin{figure[H]
     \centering
@@ -237,7 +237,7 @@ Finalmente, en la sección de reentrenamiento del modelo, los usuarios tienen la
 
 
 
-##Puntos a mejorar 
+# # Puntos a mejorar 
 
 
     
